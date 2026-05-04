@@ -1,0 +1,1254 @@
+\documentclass[12pt,a4paper]{ctexart}
+
+\usepackage{amsmath,amssymb,amsthm,bm,mathtools}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{xcolor}
+
+\geometry{left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.6cm}
+\setstretch{1.35}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\allowdisplaybreaks
+
+\ctexset{
+  section={format=\Large\bfseries},
+  subsection={format=\large\bfseries},
+  subsubsection={format=\normalsize\bfseries}
+}
+
+\newtheorem{proposition}{命题}
+\newtheorem{lemma}{引理}
+\newtheorem{definition}{定义}
+\newtheorem{assumption}{假设}
+\newtheorem{remark}{说明}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\mc}{\mathrm{mc}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\J}{\mathcal{J}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{15pt}
+\lhead{Automation, Innovation and Inequality}
+\rhead{模型设定与推导}
+\cfoot{\thepage}
+
+\title{自动化、AI 创新与收入不平等：\\[0.35em]一个封闭经济动态一般均衡模型的设定与数学推导}
+\author{\parbox{0.88\textwidth}{\centering 基于 Acemoglu--Restrepo 任务自动化框架、Jones--Liu 双边际资本内嵌创新思想\\与学习经验机制的扩展}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文构建一个用于研究 AI 自动化、创新方向与收入不平等的封闭经济动态一般均衡模型。模型以任务自动化框架为生产侧基础，将 AI 技术进步分解为两个边际：渐进式创新推动自动化广度 $\beta_t$ 上升，突破式创新推动 AI 垂直生产率 $z_t$ 跃升。经济中存在两类人群：资本家拥有资本、自动化设备、企业股权和 AI 永久专利；工人拥有劳动，并通过参与创新部门获得工资与学习经验。最终品部门完全竞争，因此只承担成本最小化的聚合器角色，均衡利润为零；中间品部门垄断竞争，因此存在加成定价和垄断利润；AI 创新部门使用资本和劳动，创新成功概率内生，且创新失败也会给工人留下学习经验。模型说明：渐进式创新通常通过替代常规劳动压低劳动收入份额并扩大收入不平等；突破式创新一方面提高资本家专利与自动化利润，另一方面可能通过经验积累提高工人不可替代性，因此其分配效应取决于专利租金集中效应与经验补偿效应的相对强弱。
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{理论背景与建模原则}
+
+本文的基准理论背景来自三类文献。第一，任务自动化框架强调，生产由连续任务构成，技术进步可以把原本由劳动执行的任务转移给资本或机器执行，由此产生劳动替代效应；同时，自动化也会通过降低成本提高总产出，从而产生生产率效应 \citep{AcemogluRestrepo2018AI,AcemogluRestrepo2019JEP}。第二，资本内嵌技术变化可以被拆解为两个边际：一是自动化边际，即更多任务由资本执行；二是垂直生产率边际，即资本或机器在既定任务上的效率提高 \citep{JonesLiu2024AER}。第三，硬件--软件或可编程机器模型说明，即使在总量生产函数中资本与劳动表现为粗互补，自动化仍可能压低劳动收入份额，尤其是在接近更高自动化程度或机器供给约束发生变化时 \citep{Growiec2022MD}。
+
+基于上述文献，本文遵循以下建模原则：
+\begin{enumerate}[label=(\arabic*)]
+  \item 最终品部门完全竞争，因此最终品企业是价格接受者，均衡利润为零。为了避免与经济学理论常识冲突，本文不把最终品部门写成正利润来源，而是将其写成给定产量的成本最小化问题。
+  \item 中间品部门垄断竞争，因而存在需求曲线、加成定价与垄断利润。自动化中间品由 AI 设备生产，劳动中间品由劳动生产。
+  \item AI 创新部门不是最终品部门，而是改变技术状态变量 $(\beta_t,z_t)$ 的部门。渐进式创新提高自动化广度 $\beta_t$，突破式创新提高 AI 垂直生产率 $z_t$。
+  \item 资本家拥有资本、自动化设备、企业股权和永久专利；工人拥有劳动。创新成功产生的专利收益全部归资本家，但工人在创新活动中无论成功或失败都会积累经验。
+  \item 收入不平等不是外生设定，而是由任务边界、垂直 AI 生产率、垄断利润、专利租金、工资收入与学习经验共同内生决定。
+\end{enumerate}
+
+\section{经济环境、时间结构与符号}
+
+时间为离散时间：
+\begin{equation}
+  t=0,1,2,\ldots .
+\end{equation}
+经济体为封闭经济体。最终品价格作为计价物，记为
+\begin{equation}
+  P_t \equiv 1.
+\end{equation}
+经济中存在两类代表性人群：资本家 $C$ 与工人 $W$。资本家初始拥有资本 $K_0>0$，工人初始拥有劳动禀赋 $\bar L_0>0$。为简化记号，正文将两类人群规模标准化为 1；若需要讨论人均收入，只需把各自收入除以群体规模 $N_C,N_W$。
+
+\subsection{状态变量}
+
+每一期的状态变量为
+\begin{equation}
+  S_t=(K_t,\bar L_t,\beta_t,z_t,E_t),
+\end{equation}
+其中：
+\begin{itemize}
+  \item $K_t$：资本家持有的资本存量，可用于生产部门中的 AI 设备，也可用于 AI 创新部门；
+  \item $\bar L_t$：工人总劳动禀赋；
+  \item $\beta_t\in[0,1)$：自动化广度，即由 AI 或机器执行的任务区间长度；
+  \item $z_t>0$：AI 垂直生产率或自动化设备质量；
+  \item $E_t\ge 0$：工人在创新活动中积累的经验存量。
+\end{itemize}
+
+\subsection{任务空间}
+
+生产由连续任务 $i\in[0,1]$ 构成。给定自动化边界 $\beta_t$，任务集合被分为两部分：
+\begin{equation}
+  i\in[0,\beta_t] \quad \mbox{为自动化任务},
+\end{equation}
+\begin{equation}
+  i\in(\beta_t,1] \quad \text{为劳动任务}.
+\end{equation}
+因此，$\beta_t$ 上升意味着更多任务由 AI 设备而非劳动执行。
+
+\subsection{部门结构}
+
+经济中有四类部门：
+\begin{enumerate}[label=(\roman*)]
+  \item 最终品部门：完全竞争，使用自动化中间品和劳动中间品生产最终品，均衡利润为零；
+  \item 自动化中间品部门：垄断竞争，使用净 AI 设备生产自动化任务品；
+  \item 劳动中间品部门：垄断竞争，使用劳动生产劳动任务品；
+  \item AI 创新部门：使用资本和劳动进行渐进式创新与突破式创新，分别推动 $\beta_t$ 与 $z_t$。
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{主要符号}
+\begin{tabular}{ll}
+\toprule
+符号 & 含义 \\
+\midrule
+$Y_t$ & 最终品产出 \\
+$y_A(i,t)$ & 自动化任务 $i$ 的中间品投入 \\
+$y_L(i,t)$ & 劳动任务 $i$ 的中间品投入 \\
+$p_A(i,t),p_L(i,t)$ & 自动化与劳动中间品价格 \\
+$K_t$ & 资本家资本存量 \\
+$AI(i,t)$ & 任务 $i$ 使用的净 AI 设备 \\
+$L(i,t)$ & 任务 $i$ 使用的劳动 \\
+$\beta_t$ & 自动化广度或水平边际 \\
+$z_t$ & AI 垂直生产率或质量边际 \\
+$E_t$ & 工人创新经验存量 \\
+$K_{\beta,t},L_{\beta,t}$ & 渐进式创新投入的资本与劳动 \\
+$K_{z,t},L_{z,t}$ & 突破式创新投入的资本与劳动 \\
+$R_t,w_t$ & 资本租金率与工资率 \\
+$\mu$ & 中间品部门加成率 \\
+$\Omega_t$ & 资本家--工人收入比 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{最终品部门：完全竞争、成本最小化与零利润}
+
+\subsection{最终品生产函数}
+
+最终品企业使用连续任务中间品生产最终品。设 CES 聚合函数为
+\begin{equation}
+Y_t=
+\left[
+\int_0^{\beta_t} y_A(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\,\dd i
++
+\int_{\beta_t}^{1} y_L(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\,\dd i
+\right]^{\frac{\varepsilon}{\varepsilon-1}},
+\qquad \varepsilon>1.
+\label{eq:final_production}
+\end{equation}
+这里 $\varepsilon$ 是任务中间品之间的替代弹性。
+
+\subsection{成本最小化问题}
+
+最终品部门完全竞争。严格地说，完全竞争企业也可以写成价格接受型利润最大化，但在规模报酬不变的 CES 聚合技术下，完全竞争与自由进入意味着最终品部门均衡利润为零。因此，最规范的写法是给定 $Y_t$ 的成本最小化问题：
+\begin{align}
+\min_{\{y_A(i,t),y_L(i,t)\}} \quad
+&\int_0^{\beta_t} p_A(i,t)y_A(i,t)\,\dd i
++
+\int_{\beta_t}^{1}p_L(i,t)y_L(i,t)\,\dd i  \\
+\text{s.t.}\quad
+&\left[
+\int_0^{\beta_t} y_A(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\,\dd i
++
+\int_{\beta_t}^{1}y_L(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\,\dd i
+\right]^{\frac{\varepsilon}{\varepsilon-1}}
+\ge Y_t .
+\end{align}
+
+记最终品单位成本为 $P_t$。成本最小化的一阶条件给出标准的 CES 条件需求：
+\begin{equation}
+  y_A(i,t)=Y_t\left(\frac{p_A(i,t)}{P_t}\right)^{-\varepsilon},
+  \qquad i\in[0,\beta_t],
+  \label{eq:demand_A}
+\end{equation}
+\begin{equation}
+  y_L(i,t)=Y_t\left(\frac{p_L(i,t)}{P_t}\right)^{-\varepsilon},
+  \qquad i\in(\beta_t,1].
+  \label{eq:demand_L}
+\end{equation}
+最终品价格指数为
+\begin{equation}
+P_t=
+\left[
+\int_0^{\beta_t}p_A(i,t)^{1-\varepsilon}\,\dd i
++
+\int_{\beta_t}^{1}p_L(i,t)^{1-\varepsilon}\,\dd i
+\right]^{\frac{1}{1-\varepsilon}}.
+\label{eq:price_index}
+\end{equation}
+由于最终品为计价物，令 $P_t=1$，则
+\begin{equation}
+  y_A(i,t)=Y_t p_A(i,t)^{-\varepsilon},
+  \qquad
+  y_L(i,t)=Y_t p_L(i,t)^{-\varepsilon}.
+\end{equation}
+
+\subsection{零利润条件}
+
+由 CES 成本函数可知，生产 $Y_t$ 的最小成本为 $P_tY_t$。最终品部门利润为
+\begin{equation}
+\Pi_{F,t}=P_tY_t-
+\int_0^{\beta_t} p_A(i,t)y_A(i,t)\,\dd i
+-
+\int_{\beta_t}^{1}p_L(i,t)y_L(i,t)\,\dd i.
+\end{equation}
+由于最小成本等于 $P_tY_t$，所以
+\begin{equation}
+  \boxed{\Pi_{F,t}=0.}
+\end{equation}
+这一点是整个模型闭合的关键：最终品部门不是资本家收入来源，它只是一个完全竞争的聚合器。
+
+在对称均衡中，
+\begin{equation}
+  p_A(i,t)=p_{A,t},\qquad p_L(i,t)=p_{L,t}.
+\end{equation}
+价格指数变为
+\begin{equation}
+  \boxed{
+  1=
+  \left[
+  \beta_t p_{A,t}^{1-\varepsilon}
+  +(1-\beta_t)p_{L,t}^{1-\varepsilon}
+  \right]^{\frac{1}{1-\varepsilon}}.}
+  \label{eq:symmetric_price_index}
+\end{equation}
+自动化中间品支出份额为
+\begin{equation}
+\theta_{A,t}=
+\frac{\beta_t p_{A,t}^{1-\varepsilon}}
+{\beta_t p_{A,t}^{1-\varepsilon}+(1-\beta_t)p_{L,t}^{1-\varepsilon}},
+\label{eq:theta_A}
+\end{equation}
+劳动中间品支出份额为
+\begin{equation}
+\theta_{L,t}=
+\frac{(1-\beta_t)p_{L,t}^{1-\varepsilon}}
+{\beta_t p_{A,t}^{1-\varepsilon}+(1-\beta_t)p_{L,t}^{1-\varepsilon}}.
+\label{eq:theta_L}
+\end{equation}
+显然有 $\theta_{A,t}+\theta_{L,t}=1$。
+
+\section{自动化中间品部门：垄断竞争、AI 设备与加成定价}
+
+对每一个自动化任务 $i\in[0,\beta_t]$，存在一个垄断竞争的自动化中间品厂商。该厂商使用净 AI 设备 $AI(i,t)$ 生产：
+\begin{equation}
+  y_A(i,t)=z_t AI(i,t).
+  \label{eq:A_production}
+\end{equation}
+其中 $z_t$ 是 AI 设备的垂直生产率。设 AI 设备的租金率为 $R_{AI,t}$。由式 \eqref{eq:A_production} 可知，单位成本为
+\begin{equation}
+  \mc_{A,t}=\frac{R_{AI,t}}{z_t}.
+\end{equation}
+
+给定最终品部门对自动化中间品的需求 \eqref{eq:demand_A}，自动化中间品厂商选择价格以最大化利润：
+\begin{equation}
+\max_{p_A(i,t)}\; \bigl[p_A(i,t)-\mc_{A,t}\bigr]Y_t\left(\frac{p_A(i,t)}{P_t}\right)^{-\varepsilon}.
+\end{equation}
+一阶条件为
+\begin{equation}
+  p_A(i,t)=\frac{\varepsilon}{\varepsilon-1}\mc_{A,t}.
+\end{equation}
+记加成率为
+\begin{equation}
+  \mu\equiv\frac{\varepsilon}{\varepsilon-1}>1.
+\end{equation}
+于是自动化中间品价格为
+\begin{equation}
+  \boxed{p_{A,t}=\mu\frac{R_{AI,t}}{z_t}.}
+  \label{eq:p_A}
+\end{equation}
+单个自动化中间品厂商利润为
+\begin{align}
+\pi_A(i,t)
+&=\biggl(p_{A,t}-\frac{R_{AI,t}}{z_t}\biggr)y_A(i,t) \\
+&=\left(1-\frac{1}{\mu}\right)p_{A,t}y_A(i,t) \\
+&=\frac{1}{\varepsilon}p_{A,t}y_A(i,t).
+\end{align}
+自动化中间品部门总利润为
+\begin{equation}
+  \Pi_{A,t}=\int_0^{\beta_t}\pi_A(i,t)\,\dd i.
+\end{equation}
+对称均衡下，
+\begin{equation}
+  \boxed{
+  \Pi_{A,t}=\frac{1}{\varepsilon}\beta_t p_{A,t}y_{A,t}.}
+  \label{eq:Pi_A}
+\end{equation}
+自动化设备总需求为
+\begin{align}
+AI_t^P
+&=\int_0^{\beta_t}AI(i,t)\,\dd i
+=\int_0^{\beta_t}\frac{y_A(i,t)}{z_t}\,\dd i .
+\end{align}
+对称均衡下，
+\begin{equation}
+  \boxed{
+  AI_t^P=\beta_t\frac{Y_t p_{A,t}^{-\varepsilon}}{z_t}.}
+  \label{eq:AI_demand}
+\end{equation}
+式 \eqref{eq:AI_demand} 说明：$\beta_t$ 上升会扩大自动化任务范围，而 $z_t$ 上升会提高单位 AI 设备效率并降低自动化中间品价格。
+
+\section{劳动中间品部门：垄断竞争、劳动任务与工资}
+
+对每一个劳动任务 $i\in(\beta_t,1]$，存在一个垄断竞争的劳动中间品厂商。劳动中间品生产函数为
+\begin{equation}
+  y_L(i,t)=A^L_t L(i,t),
+  \qquad A^L_t\equiv H_P(E_t),
+  \label{eq:L_production}
+\end{equation}
+其中 $H_P(E_t)$ 表示工人经验对生产部门有效劳动效率的影响。基准设定允许
+\begin{equation}
+  H_P'(E_t)\ge 0,
+  \qquad H_P(0)>0.
+\end{equation}
+若希望把经验只限制在创新部门，可令 $H_P(E_t)\equiv 1$。若希望体现创新经验向生产部门外溢，可设
+\begin{equation}
+  H_P(E_t)=(1+E_t)^{\eta_P},\qquad \eta_P\ge 0.
+\end{equation}
+
+设生产劳动工资率为 $w^P_t$。劳动中间品单位成本为
+\begin{equation}
+  \mc_{L,t}=\frac{w^P_t}{H_P(E_t)}.
+\end{equation}
+垄断竞争定价给出
+\begin{equation}
+  \boxed{p_{L,t}=\mu\frac{w^P_t}{H_P(E_t)}.}
+  \label{eq:p_L}
+\end{equation}
+单个劳动中间品厂商利润为
+\begin{equation}
+  \pi_L(i,t)=\frac{1}{\varepsilon}p_{L,t}y_L(i,t).
+\end{equation}
+劳动中间品部门总利润为
+\begin{equation}
+  \boxed{
+  \Pi_{L,t}=\frac{1}{\varepsilon}(1-\beta_t)p_{L,t}y_{L,t}.}
+  \label{eq:Pi_L}
+\end{equation}
+生产部门劳动需求为
+\begin{align}
+L_t^P
+&=\int_{\beta_t}^{1}L(i,t)\,\dd i
+=\int_{\beta_t}^{1}\frac{y_L(i,t)}{H_P(E_t)}\,\dd i .
+\end{align}
+对称均衡下，
+\begin{equation}
+  \boxed{
+  L_t^P=(1-\beta_t)\frac{Y_t p_{L,t}^{-\varepsilon}}{H_P(E_t)}.}
+  \label{eq:L_demand}
+\end{equation}
+式 \eqref{eq:L_demand} 是自动化替代劳动的直接渠道：当 $\beta_t$ 上升时，劳动任务集合 $(\beta_t,1]$ 缩小，生产部门劳动需求下降。
+
+\section{AI 创新部门：渐进式创新、突破式创新与学习经验}
+
+AI 创新部门分为两种创新活动。渐进式创新提高自动化广度 $\beta_t$，主要替代常规代码和重复性劳动；突破式创新提高 AI 垂直生产率 $z_t$，主要创造新算法、新架构和新模型范式。
+
+\subsection{要素配置约束}
+
+资本家持有的资本在生产部门和创新部门之间分配：
+\begin{equation}
+  \boxed{K_t=AI_t^P+K_{\beta,t}+K_{z,t}.}
+  \label{eq:K_clearing}
+\end{equation}
+工人劳动在生产劳动、渐进式创新、突破式创新和闲暇之间分配：
+\begin{equation}
+  \boxed{\bar L_t=L_t^P+L_{\beta,t}+L_{z,t}+\ell_t.}
+  \label{eq:L_clearing}
+\end{equation}
+如果劳动供给无弹性，可令 $\ell_t=0$。
+
+\subsection{渐进式创新：自动化广度 $\beta_t$}
+
+渐进式创新的研发投入指数设为
+\begin{equation}
+\R_{\beta,t}=\left[
+\omega_\beta (z_tK_{\beta,t})^{\rho_\beta}
++(1-\omega_\beta)
+\bigl((1-\beta_t)H_\beta(E_t)L_{\beta,t}\bigr)^{\rho_\beta}
+\right]^{1/\rho_\beta},
+\label{eq:R_beta}
+\end{equation}
+其中
+\begin{equation}
+  0<\omega_\beta<1,
+  \qquad 0<\rho_\beta<1.
+\end{equation}
+渐进式创新中资本与劳动的替代弹性为
+\begin{equation}
+  \sigma_\beta=\frac{1}{1-\rho_\beta}>1.
+\end{equation}
+因此，资本与劳动在渐进式创新中高度可替代。
+
+式 \eqref{eq:R_beta} 中的 $(1-\beta_t)$ 表示：随着自动化广度提高，仍可通过劳动进行常规改进和任务编码的空间下降。因此，越接近高自动化状态，渐进式创新越容易由 AI 设备和资本主导。
+
+渐进式创新成功概率为
+\begin{equation}
+  \boxed{
+  q_{\beta,t}=1-\exp\left(-\lambda_\beta\frac{\R_{\beta,t}}{\kappa_\beta}\right),}
+  \label{eq:q_beta}
+\end{equation}
+其中 $\lambda_\beta>0$ 是研发效率，$\kappa_\beta>0$ 是创新难度。若成功，则自动化广度增加：
+\begin{equation}
+  \beta_{t+1}=\beta_t+\xi_\beta(1-\beta_t),
+  \qquad 0<\xi_\beta<1.
+\end{equation}
+若失败，则 $\beta_{t+1}=\beta_t$。用指示变量 $s_{\beta,t}\in\{0,1\}$ 表示成功事件，且 $\Pr(s_{\beta,t}=1)=q_{\beta,t}$，则
+\begin{equation}
+  \boxed{
+  \beta_{t+1}=\beta_t+s_{\beta,t}\xi_\beta(1-\beta_t).}
+  \label{eq:beta_transition_stochastic}
+\end{equation}
+条件期望为
+\begin{equation}
+  \boxed{
+  \E_t[\beta_{t+1}]=\beta_t+q_{\beta,t}\xi_\beta(1-\beta_t).}
+  \label{eq:beta_transition}
+\end{equation}
+
+\subsection{突破式创新：AI 垂直生产率 $z_t$}
+
+突破式创新的研发投入指数设为
+\begin{equation}
+\R_{z,t}=\left[
+\omega_z K_{z,t}^{\rho_z}
++(1-\omega_z)\bigl(H_z(E_t)L_{z,t}\bigr)^{\rho_z}
+\right]^{1/\rho_z},
+\label{eq:R_z}
+\end{equation}
+其中
+\begin{equation}
+  0<\omega_z<1,
+  \qquad \rho_z<0.
+\end{equation}
+突破式创新中资本与劳动的替代弹性为
+\begin{equation}
+  \sigma_z=\frac{1}{1-\rho_z}<1.
+\end{equation}
+因此，资本与劳动在突破式创新中是粗互补的。经济含义是：大型算力、数据中心和 AI 资本不能完全替代具有创新经验的研究劳动；同时，研究劳动没有足够计算资本也难以形成突破。
+
+经验函数满足
+\begin{equation}
+  H_z'(E_t)>0,
+  \qquad H_z''(E_t)\le 0.
+\end{equation}
+一个可操作设定为
+\begin{equation}
+  \boxed{H_z(E_t)=(1+E_t)^{\eta_z},\qquad 0<\eta_z<1.}
+\end{equation}
+突破式创新成功概率为
+\begin{equation}
+  \boxed{
+  q_{z,t}=1-\exp\left(-\lambda_z\frac{\R_{z,t}}{\kappa_z}\right).}
+  \label{eq:q_z}
+\end{equation}
+通常可以设
+\begin{equation}
+  \kappa_z>\kappa_\beta
+  \quad\text{或}\quad
+  \lambda_z<\lambda_\beta,
+\end{equation}
+以表示突破式创新比渐进式创新更难成功。
+
+若突破式创新成功，则 AI 垂直生产率发生几何跃升：
+\begin{equation}
+  z_{t+1}=\Gamma_z z_t,
+  \qquad \Gamma_z>1.
+\end{equation}
+若失败，则 $z_{t+1}=z_t$。用 $s_{z,t}\in\{0,1\}$ 表示成功事件，且 $\Pr(s_{z,t}=1)=q_{z,t}$，则
+\begin{equation}
+  \boxed{z_{t+1}=z_t\Gamma_z^{s_{z,t}}.}
+  \label{eq:z_transition_stochastic}
+\end{equation}
+条件期望的对数形式为
+\begin{equation}
+  \boxed{
+  \E_t[\ln z_{t+1}]=\ln z_t+q_{z,t}\ln\Gamma_z.}
+  \label{eq:z_transition}
+\end{equation}
+
+\subsection{学习经验积累}
+
+工人在创新部门中无论创新成功或失败，都会获得学习经验。经验积累方程为
+\begin{equation}
+  \boxed{
+  E_{t+1}=(1-\delta_E)E_t+\varphi_\beta L_{\beta,t}+\varphi_z L_{z,t},}
+  \label{eq:E_transition}
+\end{equation}
+其中 $0<\delta_E<1$ 是经验折旧率，$\varphi_\beta,\varphi_z>0$ 是经验形成效率。一般设定
+\begin{equation}
+  \varphi_z>\varphi_\beta,
+\end{equation}
+以表示突破式创新更能形成高阶经验。
+
+\section{创新项目价值与最优创新投入}
+
+创新项目由资本家所有。创新成功后的永久专利收益全部归资本家，工人只获得工资和经验。设资本家的随机贴现因子为
+\begin{equation}
+  M^C_{t,s}=\beta_C^{s-t}\frac{u_C'(C_{C,s})}{u_C'(C_{C,t})}.
+\end{equation}
+
+\subsection{渐进式创新的专利价值}
+
+渐进式创新成功后，新增自动化任务规模为
+\begin{equation}
+  \Delta\beta_{t+1}=\xi_\beta(1-\beta_t).
+\end{equation}
+这些新增自动化任务未来产生自动化中间品垄断利润。定义渐进式创新成功的资本家价值为
+\begin{equation}
+  \boxed{
+  V_{\beta,t}=\E_t\sum_{s=t+1}^{\infty}M^C_{t,s}
+  \left[\xi_\beta(1-\beta_t)\pi_{A,s}^{task}\right],}
+  \label{eq:V_beta}
+\end{equation}
+其中 $\pi_{A,s}^{task}$ 是单个自动化任务带来的垄断利润。若模型希望考虑把原本劳动任务转为自动化任务的机会成本，也可以使用净价值：
+\begin{equation}
+  V_{\beta,t}^{net}=\E_t\sum_{s=t+1}^{\infty}M^C_{t,s}
+  \left[\xi_\beta(1-\beta_t)(\pi_{A,s}^{task}-\pi_{L,s}^{task})\right].
+\end{equation}
+在本文基准设定中，AI 永久专利主要对应新增自动化任务带来的资本家租金，因此使用式 \eqref{eq:V_beta}。
+
+\subsection{突破式创新的专利价值}
+
+突破式创新成功后，$z_t$ 变为 $\Gamma_z z_t$，从而降低自动化中间品单位成本并提高未来利润。定义突破式创新成功的资本家价值为
+\begin{equation}
+  \boxed{
+  V_{z,t}=\E_t\sum_{s=t+1}^{\infty}M^C_{t,s}
+  \left[\Pi_A(z_s\Gamma_z)-\Pi_A(z_s)\right].}
+  \label{eq:V_z}
+\end{equation}
+其中
+\begin{equation}
+  \Pi_A(z_s)=\frac{1}{\varepsilon}\beta_s p_{A,s}(z_s)y_{A,s}(z_s).
+\end{equation}
+
+\subsection{渐进式创新的一阶条件}
+
+渐进式创新项目选择 $K_{\beta,t}$ 与 $L_{\beta,t}$ 最大化期望专利价值减去要素成本：
+\begin{equation}
+\max_{K_{\beta,t},L_{\beta,t}}
+\quad q_{\beta,t}V_{\beta,t}-R_tK_{\beta,t}-w_{\beta,t}L_{\beta,t}.
+\end{equation}
+一阶条件为
+\begin{equation}
+  \boxed{
+  \frac{\partial q_{\beta,t}}{\partial \R_{\beta,t}}
+  \frac{\partial \R_{\beta,t}}{\partial K_{\beta,t}}V_{\beta,t}=R_t,}
+  \label{eq:FOC_K_beta}
+\end{equation}
+\begin{equation}
+  \boxed{
+  \frac{\partial q_{\beta,t}}{\partial \R_{\beta,t}}
+  \frac{\partial \R_{\beta,t}}{\partial L_{\beta,t}}V_{\beta,t}=w_{\beta,t}.}
+  \label{eq:FOC_L_beta}
+\end{equation}
+由式 \eqref{eq:q_beta} 得
+\begin{equation}
+  \frac{\partial q_{\beta,t}}{\partial \R_{\beta,t}}
+  =\frac{\lambda_\beta}{\kappa_\beta}
+  \exp\left(-\lambda_\beta\frac{\R_{\beta,t}}{\kappa_\beta}\right).
+\end{equation}
+由式 \eqref{eq:R_beta} 得
+\begin{align}
+\frac{\partial \R_{\beta,t}}{\partial K_{\beta,t}}
+&=\omega_\beta z_t^{\rho_\beta}K_{\beta,t}^{\rho_\beta-1}\R_{\beta,t}^{1-\rho_\beta},
+\label{eq:MPK_beta}\end{align}
+\begin{align}
+\frac{\partial \R_{\beta,t}}{\partial L_{\beta,t}}
+&=(1-\omega_\beta)
+\left((1-\beta_t)H_\beta(E_t)\right)^{\rho_\beta}
+L_{\beta,t}^{\rho_\beta-1}\R_{\beta,t}^{1-\rho_\beta}.
+\label{eq:MPL_beta}
+\end{align}
+因此，渐进式创新中资本与劳动的边际产出之比为
+\begin{equation}
+\boxed{
+\frac{MPK_{\beta,t}}{MPL_{\beta,t}}
+=
+\frac{\omega_\beta}{1-\omega_\beta}
+\left[
+\frac{z_tK_{\beta,t}}
+{(1-\beta_t)H_\beta(E_t)L_{\beta,t}}
+\right]^{\rho_\beta-1}
+\frac{z_t}{(1-\beta_t)H_\beta(E_t)}.}
+\label{eq:MP_ratio_beta}
+\end{equation}
+式 \eqref{eq:MP_ratio_beta} 表明，当 $\beta_t$ 上升时，劳动参与渐进式创新的相对空间下降，渐进式创新更容易由 AI 资本主导。
+
+\subsection{突破式创新的一阶条件}
+
+突破式创新项目选择 $K_{z,t}$ 与 $L_{z,t}$ 最大化
+\begin{equation}
+\max_{K_{z,t},L_{z,t}}
+\quad q_{z,t}V_{z,t}-R_tK_{z,t}-w_{z,t}L_{z,t}.
+\end{equation}
+一阶条件为
+\begin{equation}
+  \boxed{
+  \frac{\partial q_{z,t}}{\partial \R_{z,t}}
+  \frac{\partial \R_{z,t}}{\partial K_{z,t}}V_{z,t}=R_t,}
+  \label{eq:FOC_K_z}
+\end{equation}
+\begin{equation}
+  \boxed{
+  \frac{\partial q_{z,t}}{\partial \R_{z,t}}
+  \frac{\partial \R_{z,t}}{\partial L_{z,t}}V_{z,t}=w_{z,t}.}
+  \label{eq:FOC_L_z}
+\end{equation}
+其中
+\begin{equation}
+  \frac{\partial q_{z,t}}{\partial \R_{z,t}}
+  =\frac{\lambda_z}{\kappa_z}
+  \exp\left(-\lambda_z\frac{\R_{z,t}}{\kappa_z}\right),
+\end{equation}
+并且
+\begin{equation}
+  \frac{\partial \R_{z,t}}{\partial K_{z,t}}
+  =\omega_zK_{z,t}^{\rho_z-1}\R_{z,t}^{1-\rho_z},
+\end{equation}
+\begin{equation}
+  \frac{\partial \R_{z,t}}{\partial L_{z,t}}
+  =(1-\omega_z)H_z(E_t)^{\rho_z}L_{z,t}^{\rho_z-1}\R_{z,t}^{1-\rho_z}.
+\end{equation}
+因此，突破式创新中资本与劳动边际产出之比为
+\begin{equation}
+\boxed{
+\frac{MPK_{z,t}}{MPL_{z,t}}
+=
+\frac{\omega_z}{1-\omega_z}
+\left[
+\frac{K_{z,t}}{H_z(E_t)L_{z,t}}
+\right]^{\rho_z-1}
+\frac{1}{H_z(E_t)}.}
+\label{eq:MP_ratio_z}
+\end{equation}
+因为 $\rho_z<0$，突破式创新中的资本和劳动是粗互补。这是本文区别于简单自动化替代模型的关键机制。
+
+\section{两类人群的最优化问题}
+
+\subsection{资本家}
+
+资本家拥有资本、自动化设备、企业股权与 AI 永久专利。其效用为
+\begin{equation}
+  U_C=\E_0\sum_{t=0}^{\infty}\beta_C^t
+  \frac{C_{C,t}^{1-\gamma_C}-1}{1-\gamma_C},
+  \qquad \gamma_C>0.
+\end{equation}
+资本积累为
+\begin{equation}
+  K_{t+1}=(1-\delta_K)K_t+I_t.
+  \label{eq:K_law}
+\end{equation}
+资本家预算约束可以写为
+\begin{equation}
+\boxed{
+C_{C,t}+I_t
+=R_tK_t+\Pi_{A,t}+\Pi_{L,t}+\Pi^{pat}_{\beta,t}+\Pi^{pat}_{z,t}.}
+\label{eq:C_budget}
+\end{equation}
+其中 $\Pi^{pat}_{\beta,t}$ 和 $\Pi^{pat}_{z,t}$ 是已成功创新带来的专利收益流。注意，最终品部门利润不进入资本家收入，因为 $\Pi_{F,t}=0$。
+
+资本家的消费--储蓄最优条件为
+\begin{equation}
+  \boxed{
+  C_{C,t}^{-\gamma_C}
+  =\beta_C\E_t\left[C_{C,t+1}^{-\gamma_C}(R_{t+1}+1-\delta_K)\right].}
+  \label{eq:Euler_C}
+\end{equation}
+
+\subsection{工人}
+
+工人拥有劳动，但不拥有资本和 AI 永久专利。其效用为
+\begin{equation}
+U_W=\E_0\sum_{t=0}^{\infty}\beta_W^t
+\left[
+\frac{C_{W,t}^{1-\gamma_W}-1}{1-\gamma_W}
+-\chi\frac{(L_t^P+L_{\beta,t}+L_{z,t})^{1+1/\varphi}}{1+1/\varphi}
+\right].
+\end{equation}
+工人预算约束为
+\begin{equation}
+  \boxed{
+  C_{W,t}=w_t^P L_t^P+w_{\beta,t}L_{\beta,t}+w_{z,t}L_{z,t}.}
+  \label{eq:W_budget}
+\end{equation}
+若劳动市场无摩擦且劳动同质，则
+\begin{equation}
+  w_t^P=w_{\beta,t}=w_{z,t}=w_t.
+\end{equation}
+但为了刻画创新经验带来的补偿机制，保留不同用途工资更清晰。
+
+令 $\Lambda_{E,t}$ 表示工人经验存量的边际价值。若工人内生选择三类劳动配置，则生产劳动的一阶条件为
+\begin{equation}
+  u_W'(C_{W,t})w_t^P
+  =\chi (L_t^P+L_{\beta,t}+L_{z,t})^{1/\varphi},
+  \label{eq:worker_FOC_P}
+\end{equation}
+渐进式创新劳动的一阶条件为
+\begin{equation}
+  u_W'(C_{W,t})w_{\beta,t}
+  +\beta_W\E_t[\Lambda_{E,t+1}]\varphi_\beta
+  =\chi (L_t^P+L_{\beta,t}+L_{z,t})^{1/\varphi},
+  \label{eq:worker_FOC_beta}
+\end{equation}
+突破式创新劳动的一阶条件为
+\begin{equation}
+  u_W'(C_{W,t})w_{z,t}
+  +\beta_W\E_t[\Lambda_{E,t+1}]\varphi_z
+  =\chi (L_t^P+L_{\beta,t}+L_{z,t})^{1/\varphi}.
+  \label{eq:worker_FOC_z}
+\end{equation}
+式 \eqref{eq:worker_FOC_beta}--\eqref{eq:worker_FOC_z} 说明，工人参与创新部门不仅获得当期工资，还获得未来经验收益。若 $\varphi_z>\varphi_\beta$，工人更愿意参与突破式创新，因为它带来更高的经验积累。
+
+\section{市场出清与递归竞争均衡}
+
+\subsection{最终品市场出清}
+
+封闭经济中，最终品用于两类人群消费和资本投资。若创新部门不额外消耗最终品资源，则
+\begin{equation}
+  \boxed{Y_t=C_{C,t}+C_{W,t}+I_t.}
+  \label{eq:goods_clearing_simple}
+\end{equation}
+若创新活动还需要实验设备、数据处理、训练资源等最终品投入，记为 $\Phi_{\beta,t}$ 与 $\Phi_{z,t}$，则
+\begin{equation}
+  \boxed{Y_t=C_{C,t}+C_{W,t}+I_t+\Phi_{\beta,t}+\Phi_{z,t}.}
+  \label{eq:goods_clearing}
+\end{equation}
+正文基准采用 \eqref{eq:goods_clearing_simple}。
+
+\subsection{资本市场出清}
+
+资本用于自动化生产和两类创新活动：
+\begin{equation}
+  \boxed{K_t=AI_t^P+K_{\beta,t}+K_{z,t}.}
+\end{equation}
+其中
+\begin{equation}
+  AI_t^P=\beta_t\frac{Y_t p_{A,t}^{-\varepsilon}}{z_t}.
+\end{equation}
+
+\subsection{劳动市场出清}
+
+劳动用于生产部门和两类创新活动：
+\begin{equation}
+  \boxed{\bar L_t=L_t^P+L_{\beta,t}+L_{z,t}+\ell_t.}
+\end{equation}
+若劳动供给无弹性，则 $\ell_t=0$。生产劳动需求为
+\begin{equation}
+  L_t^P=(1-\beta_t)\frac{Y_t p_{L,t}^{-\varepsilon}}{H_P(E_t)}.
+\end{equation}
+
+\subsection{中间品市场出清}
+
+自动化中间品市场出清：
+\begin{equation}
+  \boxed{y_{A,t}=Y_t p_{A,t}^{-\varepsilon}.}
+\end{equation}
+劳动中间品市场出清：
+\begin{equation}
+  \boxed{y_{L,t}=Y_t p_{L,t}^{-\varepsilon}.}
+\end{equation}
+
+\subsection{均衡定义}
+
+\begin{definition}[递归竞争均衡]
+给定初始状态 $(K_0,\bar L_0,\beta_0,z_0,E_0)$，递归竞争均衡是一组价格、分配、创新投入和状态转移序列
+\begin{equation}
+\{R_t,R_{AI,t},w_t^P,w_{\beta,t},w_{z,t},p_{A,t},p_{L,t},C_{C,t},C_{W,t},Y_t,I_t,K_{\beta,t},K_{z,t},L_t^P,L_{\beta,t},L_{z,t},\beta_{t+1},z_{t+1},E_{t+1}\}_{t\ge0},
+\end{equation}
+使得：
+\begin{enumerate}[label=(\roman*)]
+  \item 最终品企业进行成本最小化，并满足零利润条件；
+  \item 自动化与劳动中间品厂商在垄断竞争下最大化利润，满足加成定价；
+  \item 创新项目选择资本和劳动投入以最大化期望专利价值减去要素成本；
+  \item 资本家和工人分别最大化各自效用；
+  \item 最终品市场、资本市场、劳动市场和中间品市场全部出清；
+  \item 技术状态 $(\beta_t,z_t,E_t)$ 按照 \eqref{eq:beta_transition_stochastic}、\eqref{eq:z_transition_stochastic} 和 \eqref{eq:E_transition} 演化。
+\end{enumerate}
+\end{definition}
+
+\section{收入分配、劳动收入份额与不平等}
+
+\subsection{工人收入}
+
+工人收入为生产工资和创新工资之和：
+\begin{equation}
+  \boxed{
+  Y_{W,t}=w_t^P L_t^P+w_{\beta,t}L_{\beta,t}+w_{z,t}L_{z,t}.}
+  \label{eq:Y_W}
+\end{equation}
+若劳动工资完全相同，则
+\begin{equation}
+  Y_{W,t}=w_t(L_t^P+L_{\beta,t}+L_{z,t}).
+\end{equation}
+
+\subsection{资本家收入}
+
+资本家收入包括资本租金、中间品企业利润和 AI 专利收益：
+\begin{equation}
+  \boxed{
+  Y_{C,t}=R_tK_t+\Pi_{A,t}+\Pi_{L,t}+\Pi_{\beta,t}^{pat}+\Pi_{z,t}^{pat}.}
+  \label{eq:Y_C}
+\end{equation}
+再次强调，最终品部门利润为零：
+\begin{equation}
+  \Pi_{F,t}=0.
+\end{equation}
+因此最终品部门利润不能出现在资本家收入中。
+
+\subsection{生产部门劳动收入份额}
+
+生产劳动收入为
+\begin{equation}
+  w_t^P L_t^P.
+\end{equation}
+由劳动中间品定价式 \eqref{eq:p_L} 可得
+\begin{equation}
+  w_t^P L(i,t)=\frac{1}{\mu}p_{L,t}y_L(i,t).
+\end{equation}
+对劳动任务集合积分，得到
+\begin{equation}
+  w_t^P L_t^P=\frac{1}{\mu}(1-\beta_t)p_{L,t}y_{L,t}.
+\end{equation}
+由于劳动中间品支出份额为 $\theta_{L,t}$，生产部门劳动收入份额为
+\begin{equation}
+  s^P_{L,t}=\frac{w_t^P L_t^P}{Y_t}.
+\end{equation}
+因此
+\begin{equation}
+  \boxed{
+  s^P_{L,t}=\frac{1}{\mu}\theta_{L,t}.}
+  \label{eq:labor_share}
+\end{equation}
+代入 \eqref{eq:theta_L} 得
+\begin{equation}
+  \boxed{
+  s^P_{L,t}=\frac{1}{\mu}
+  \frac{(1-\beta_t)p_{L,t}^{1-\varepsilon}}
+  {\beta_t p_{A,t}^{1-\varepsilon}+(1-\beta_t)p_{L,t}^{1-\varepsilon}}.}
+  \label{eq:labor_share_explicit}
+\end{equation}
+这是本文分析自动化如何影响收入分配的核心公式。
+
+\subsection{资本家--工人收入比}
+
+定义资本家与工人的收入不平等指标为
+\begin{equation}
+  \boxed{
+  \Omega_t=\frac{Y_{C,t}/N_C}{Y_{W,t}/N_W}.}
+  \label{eq:Omega_general}
+\end{equation}
+若 $N_C=N_W=1$，则
+\begin{equation}
+  \Omega_t=\frac{Y_{C,t}}{Y_{W,t}}.
+\end{equation}
+在一个简化分解中，若总收入可分为资本家收入和工人收入，且工人收入份额为 $s_{W,t}=Y_{W,t}/Y_t$，则
+\begin{equation}
+  \Omega_t=\frac{1-s_{W,t}}{s_{W,t}}.
+\end{equation}
+对数微分得到
+\begin{equation}
+  \boxed{
+  \dd\ln\Omega_t=-\frac{1}{s_{W,t}(1-s_{W,t})}\dd s_{W,t}.}
+  \label{eq:dln_Omega}
+\end{equation}
+因此，工人收入份额下降会提高资本家--工人收入比。
+
+\section{比较静态与机制分解}
+
+\subsection{渐进式创新的替代效应}
+
+由 \eqref{eq:labor_share_explicit}，令
+\begin{equation}
+  A_t=p_{A,t}^{1-\varepsilon},\qquad B_t=p_{L,t}^{1-\varepsilon},
+\end{equation}
+则
+\begin{equation}
+  s^P_{L,t}=\frac{1}{\mu}\frac{(1-\beta_t)B_t}{\beta_t A_t+(1-\beta_t)B_t}.
+\end{equation}
+在价格给定时，
+\begin{equation}
+\frac{\partial\ln s^P_{L,t}}{\partial\beta_t}
+=-\frac{1}{1-\beta_t}
+-\frac{A_t-B_t}{\beta_t A_t+(1-\beta_t)B_t}.
+\label{eq:dlns_dbeta}
+\end{equation}
+若自动化中间品相对便宜，即 $p_{A,t}\le p_{L,t}$，且 $\varepsilon>1$，则
+\begin{equation}
+  A_t=p_{A,t}^{1-\varepsilon}\ge p_{L,t}^{1-\varepsilon}=B_t.
+\end{equation}
+因此
+\begin{equation}
+  \frac{\partial\ln s^P_{L,t}}{\partial\beta_t}<0.
+\end{equation}
+
+\begin{proposition}[渐进式创新扩大收入不平等的充分条件]
+若 $p_{A,t}\le p_{L,t}$ 且 $\varepsilon>1$，则渐进式创新提高 $\beta_t$ 会降低生产部门劳动收入份额：
+\begin{equation}
+  \frac{\partial s^P_{L,t}}{\partial \beta_t}<0.
+\end{equation}
+若工人工资收入主要来自生产劳动，且资本家获得自动化利润和专利收益，则
+\begin{equation}
+  \frac{\partial \Omega_t}{\partial \beta_t}>0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+由式 \eqref{eq:dlns_dbeta} 可知，当 $A_t\ge B_t$ 时，右侧两项均非正，且第一项严格为负，因此 $\partial\ln s^P_{L,t}/\partial\beta_t<0$。又由 \eqref{eq:dln_Omega}，工人收入份额下降意味着资本家--工人收入比上升。
+\end{proof}
+
+\subsection{突破式创新的垂直生产率效应}
+
+自动化中间品价格为
+\begin{equation}
+  p_{A,t}=\mu\frac{R_{AI,t}}{z_t}.
+\end{equation}
+因此
+\begin{equation}
+  \frac{\partial\ln p_{A,t}}{\partial\ln z_t}
+  =\frac{\partial\ln R_{AI,t}}{\partial\ln z_t}-1.
+\end{equation}
+由 \eqref{eq:theta_L} 可得
+\begin{equation}
+  \frac{\partial\ln\theta_{L,t}}{\partial\ln p_{A,t}}
+  =(\varepsilon-1)\theta_{A,t}>0.
+\end{equation}
+所以
+\begin{equation}
+  \boxed{
+  \frac{\partial\ln\theta_{L,t}}{\partial\ln z_t}
+  =(\varepsilon-1)\theta_{A,t}
+  \left(\frac{\partial\ln R_{AI,t}}{\partial\ln z_t}-1\right).}
+  \label{eq:dthetaL_dz}
+\end{equation}
+若 AI 租金率没有随 $z_t$ 一比一上升，即
+\begin{equation}
+  \frac{\partial\ln R_{AI,t}}{\partial\ln z_t}<1,
+\end{equation}
+则突破式创新提高 $z_t$ 会降低自动化中间品相对价格，从而降低劳动中间品支出份额和生产部门劳动收入份额。
+
+\subsection{经验补偿效应}
+
+如果经验提高生产劳动或创新劳动效率，则它会通过工资与劳动需求对工人收入形成补偿。以生产部门为例，
+\begin{equation}
+  p_{L,t}=\mu\frac{w^P_t}{H_P(E_t)}.
+\end{equation}
+在工资给定时，经验上升降低劳动中间品价格：
+\begin{equation}
+  \frac{\partial\ln p_{L,t}}{\partial\ln H_P(E_t)}=-1.
+\end{equation}
+同时，
+\begin{equation}
+  \frac{\partial\ln\theta_{L,t}}{\partial\ln p_{L,t}}
+  =-(\varepsilon-1)\theta_{A,t}<0.
+\end{equation}
+因此，若经验提高劳动效率并降低劳动中间品相对价格，劳动中间品需求会增加。但是，这并不必然意味着劳动收入份额一定上升，因为劳动收入还取决于工资、劳动数量和中间品加成结构。
+
+更一般地，工人收入增长率可以分解为
+\begin{equation}
+\dd\ln Y_{W,t}
+=\omega^P_{W,t}\dd\ln(w_t^P L_t^P)
++\omega^\beta_{W,t}\dd\ln(w_{\beta,t}L_{\beta,t})
++\omega^z_{W,t}\dd\ln(w_{z,t}L_{z,t}),
+\end{equation}
+其中
+\begin{equation}
+  \omega^j_{W,t}=\frac{w_{j,t}L_{j,t}}{Y_{W,t}},
+  \qquad j\in\{P,\beta,z\}.
+\end{equation}
+如果突破式创新显著提高 $L_{z,t}$、$w_{z,t}$ 或未来 $H_z(E_t)$，则经验补偿效应可能抵消自动化替代效应。
+
+\begin{proposition}[突破式创新的分配效应不确定]
+突破式创新提高 $z_t$ 对收入不平等的影响可以分解为自动化利润扩张效应与经验工资补偿效应。若
+\begin{equation}
+  \dd\ln Y_{C,t}>\dd\ln Y_{W,t},
+\end{equation}
+则收入不平等扩大；若
+\begin{equation}
+  \dd\ln Y_{C,t}\le\dd\ln Y_{W,t},
+\end{equation}
+则收入不平等不扩大。
+\end{proposition}
+
+\begin{proof}
+由 $\Omega_t=Y_{C,t}/Y_{W,t}$，有
+\begin{equation}
+  \dd\ln\Omega_t=\dd\ln Y_{C,t}-\dd\ln Y_{W,t}.
+\end{equation}
+因此命题成立。
+\end{proof}
+
+\subsection{三种机制的总分解}
+
+综合上述结果，收入不平等的变化可以概括为
+\begin{equation}
+\boxed{
+\Delta\ln\Omega_t
+=\mbox{自动化替代效应}
++\mbox{专利租金集中效应}
+-\mbox{经验学习补偿效应}.}
+\end{equation}
+更具体地，若以工人收入份额为核心变量，则有近似分解
+\begin{align}
+\Delta\ln s_{W,t}
+\approx
+&\underbrace{\frac{\partial\ln s^P_{L,t}}{\partial\beta_t}\Delta\beta_t}_{\mbox{渐进式创新的替代效应}<0}
++
+\underbrace{(\varepsilon-1)\theta_{A,t}\left(\Delta\ln R_{AI,t}-\Delta\ln z_t\right)}_{\mbox{突破式创新的相对价格效应}}
+\nonumber\\
+&+
+\underbrace{\omega^\beta_{W,t}\Delta\ln(w_{\beta,t}L_{\beta,t})
++\omega^z_{W,t}\Delta\ln(w_{z,t}L_{z,t})
++\mbox{经验外溢项}}_{\mbox{学习经验补偿效应}}.
+\end{align}
+当第一项和第二项的负向影响大于经验补偿项时，不平等扩大。
+
+\section{长期趋势与平衡增长讨论}
+
+\begin{proposition}[长期不平等是否发散的条件]
+若
+\begin{equation}
+  \lim_{t\to\infty}s_{W,t}=0,
+\end{equation}
+则
+\begin{equation}
+  \lim_{t\to\infty}\Omega_t=\infty.
+\end{equation}
+若存在 $\underline{s}>0$ 使得对所有 $t$，
+\begin{equation}
+  s_{W,t}\ge\underline{s},
+\end{equation}
+则收入不平等有上界：
+\begin{equation}
+  \Omega_t\le\frac{1-\underline{s}}{\underline{s}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+由 $\Omega_t=(1-s_{W,t})/s_{W,t}$ 直接得到结论。
+\end{proof}
+
+因此，长期收入不平等是否发散，取决于工人收入份额是否趋近于零。在本文模型中，使工人收入份额不趋近于零的机制包括：
+\begin{enumerate}[label=(\arabic*)]
+  \item 存在不可自动化任务，即 $\lim_{t\to\infty}\beta_t<1$；
+  \item 突破式创新持续需要经验型劳动，且 $\sigma_z<1$；
+  \item 工人创新经验 $E_t$ 对工资、创新效率或生产效率有足够强的正向作用；
+  \item 存在新任务创造、再培训或政策性再分配机制。
+\end{enumerate}
+
+\section{模型可检验含义与实证连接}
+
+本文理论模型为后续实证研究提供三组核心变量：
+\begin{equation}
+  \beta_t,
+  \qquad z_t,
+  \qquad E_t.
+\end{equation}
+对应的经验含义如下：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\beta_t$ 对应自动化广度，可由行业机器人密度、AI 替代任务暴露度、常规任务份额下降或可自动化任务占比衡量；
+  \item $z_t$ 对应 AI 垂直生产率，可由算法效率、算力效率、模型性能、AI 资本质量或自动化设备质量指标衡量；
+  \item $E_t$ 对应工人创新经验，可由研发人员参与、AI 技能培训、研发岗位经历、专利参与经历或企业内 AI 项目经验衡量。
+\end{enumerate}
+
+模型给出的主要经验假说为：
+\begin{enumerate}[label={$H_\arabic*:$}]
+  \item $\beta_t$ 上升会降低劳动收入份额，并提高资本家--工人收入比；
+  \item $z_t$ 上升会提高自动化利润和专利收益，但其对工资不平等的影响取决于经验劳动参与程度；
+  \item $E_t$ 的积累越强，突破式创新对不平等的扩大效应越弱；
+  \item 当渐进式创新主导时，不平等更可能单调扩大；当突破式创新与学习机制共同存在时，不平等可能呈现非线性路径。
+\end{enumerate}
+
+\section{结论}
+
+本文给出一个闭合的封闭经济动态一般均衡框架，用以研究 AI 自动化、创新方向与资本家--工人收入不平等。模型的核心贡献在于把自动化创新分解为水平边际 $\beta_t$ 与垂直边际 $z_t$，并在资本家拥有永久专利、工人拥有劳动和学习经验的结构下分析收入分配。
+
+模型强调，最终品部门完全竞争，因而其正确建模方式是成本最小化与零利润，而非作为正利润来源。收入分配的关键来自垄断竞争中间品部门、AI 专利部门和要素市场。渐进式创新通过扩大自动化任务集合直接压缩劳动任务区间，倾向于降低劳动收入份额并扩大不平等。突破式创新提高 AI 生产率和专利价值，倾向于提高资本家收入，但它又依赖经验劳动和粗互补投入，因此可能为工人提供动态补偿。长期不平等是否发散，取决于劳动收入份额是否趋近于零，而这又由不可自动化任务、突破式创新对经验劳动的需求以及学习经验机制共同决定。
+
+\newpage
+\appendix
+\section{附录 A：最终品部门成本最小化的完整推导}
+
+令
+\begin{equation}
+\mathcal{Y}\equiv
+\left[
+\int_0^{\beta_t} y_A(i,t)^\alpha\,\dd i
++
+\int_{\beta_t}^{1}y_L(i,t)^\alpha\,\dd i
+\right]^{1/\alpha},
+\qquad \alpha=\frac{\varepsilon-1}{\varepsilon}.
+\end{equation}
+成本最小化问题的拉格朗日函数为
+\begin{align}
+\mathcal{L}=&\int_0^{\beta_t}p_A(i,t)y_A(i,t)\,\dd i
++\int_{\beta_t}^{1}p_L(i,t)y_L(i,t)\,\dd i \\
+&+\lambda_t\left[Y_t-
+\left(
+\int_0^{\beta_t}y_A(i,t)^\alpha\,\dd i
++\int_{\beta_t}^{1}y_L(i,t)^\alpha\,\dd i
+\right)^{1/\alpha}
+\right].
+\end{align}
+对 $y_A(i,t)$ 求一阶条件：
+\begin{equation}
+  p_A(i,t)=\lambda_t
+  \left(
+  \int_0^{\beta_t}y_A(i,t)^\alpha\,\dd i
+  +\int_{\beta_t}^{1}y_L(i,t)^\alpha\,\dd i
+  \right)^{1/\alpha-1}
+  y_A(i,t)^{\alpha-1}.
+\end{equation}
+由于约束绑定，括号项的 $1/\alpha$ 次方等于 $Y_t$，故
+\begin{equation}
+  p_A(i,t)=\lambda_t Y_t^{1-\alpha}y_A(i,t)^{\alpha-1}.
+\end{equation}
+因为
+\begin{equation}
+  \alpha-1=-\frac{1}{\varepsilon},
+\end{equation}
+所以
+\begin{equation}
+  y_A(i,t)=Y_t\left(\frac{p_A(i,t)}{\lambda_t}\right)^{-\varepsilon}.
+\end{equation}
+同理，
+\begin{equation}
+  y_L(i,t)=Y_t\left(\frac{p_L(i,t)}{\lambda_t}\right)^{-\varepsilon}.
+\end{equation}
+将条件需求代回生产函数，得到
+\begin{equation}
+  \lambda_t=
+  \left[
+  \int_0^{\beta_t}p_A(i,t)^{1-\varepsilon}\,\dd i
+  +\int_{\beta_t}^{1}p_L(i,t)^{1-\varepsilon}\,\dd i
+  \right]^{1/(1-\varepsilon)}.
+\end{equation}
+由于拉格朗日乘子等于边际成本，也即最终品价格指数，因此 $\lambda_t=P_t$。
+
+\section{附录 B：中间品厂商加成定价推导}
+
+对某一中间品 $j\in\{A,L\}$，需求为
+\begin{equation}
+  y_j=Y_t\left(\frac{p_j}{P_t}\right)^{-\varepsilon}.
+\end{equation}
+单位成本为 $\mc_j$。厂商选择 $p_j$ 最大化
+\begin{equation}
+  \pi_j(p_j)=(p_j-\mc_j)Y_t\left(\frac{p_j}{P_t}\right)^{-\varepsilon}.
+\end{equation}
+一阶条件为
+\begin{equation}
+  Y_t\left(\frac{p_j}{P_t}\right)^{-\varepsilon}
+  +(p_j-\mc_j)Y_t(-\varepsilon)\left(\frac{p_j}{P_t}\right)^{-\varepsilon}\frac{1}{p_j}=0.
+\end{equation}
+化简得
+\begin{equation}
+  1-\varepsilon\frac{p_j-\mc_j}{p_j}=0.
+\end{equation}
+因此
+\begin{equation}
+  p_j=\frac{\varepsilon}{\varepsilon-1}\mc_j=\mu\mc_j.
+\end{equation}
+利润为
+\begin{equation}
+  \pi_j=(p_j-\mc_j)y_j=\left(1-\frac{1}{\mu}\right)p_jy_j=\frac{1}{\varepsilon}p_jy_j.
+\end{equation}
+
+\section{附录 C：劳动收入份额对自动化广度的导数}
+
+由
+\begin{equation}
+  s^P_{L,t}=\frac{1}{\mu}\frac{(1-\beta_t)B_t}{\beta_t A_t+(1-\beta_t)B_t}
+\end{equation}
+得到
+\begin{equation}
+  \ln s^P_{L,t}= -\ln\mu+\ln(1-\beta_t)+\ln B_t-
+  \ln[\beta_t A_t+(1-\beta_t)B_t].
+\end{equation}
+在 $A_t,B_t$ 给定时，
+\begin{equation}
+  \frac{\partial\ln s^P_{L,t}}{\partial\beta_t}
+  =-\frac{1}{1-\beta_t}-\frac{A_t-B_t}{\beta_t A_t+(1-\beta_t)B_t}.
+\end{equation}
+若 $p_{A,t}\le p_{L,t}$ 且 $\varepsilon>1$，则 $A_t\ge B_t$，从而该导数严格为负。
+
+\section{附录 D：完整均衡方程组}
+
+模型的核心均衡方程组可列为：
+\begin{align}
+&Y_t=
+\left[\int_0^{\beta_t} y_A(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\,\dd i
++\int_{\beta_t}^{1} y_L(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\,\dd i\right]^{\frac{\varepsilon}{\varepsilon-1}}, \\
+&P_t=1=\left[\beta_t p_{A,t}^{1-\varepsilon}+(1-\beta_t)p_{L,t}^{1-\varepsilon}\right]^{1/(1-\varepsilon)}, \\
+&y_{A,t}=Y_t p_{A,t}^{-\varepsilon},\qquad y_{L,t}=Y_t p_{L,t}^{-\varepsilon}, \\
+&p_{A,t}=\mu\frac{R_{AI,t}}{z_t},\qquad p_{L,t}=\mu\frac{w_t^P}{H_P(E_t)}, \\
+&AI_t^P=\beta_t\frac{Y_t p_{A,t}^{-\varepsilon}}{z_t},\qquad
+L_t^P=(1-\beta_t)\frac{Y_t p_{L,t}^{-\varepsilon}}{H_P(E_t)}, \\
+&K_t=AI_t^P+K_{\beta,t}+K_{z,t},\qquad
+\bar L_t=L_t^P+L_{\beta,t}+L_{z,t}+\ell_t, \\
+&\R_{\beta,t}=\left[\omega_\beta(z_tK_{\beta,t})^{\rho_\beta}+(1-\omega_\beta)((1-\beta_t)H_\beta(E_t)L_{\beta,t})^{\rho_\beta}\right]^{1/\rho_\beta}, \\
+&q_{\beta,t}=1-\exp\left(-\lambda_\beta\frac{\R_{\beta,t}}{\kappa_\beta}\right), \\
+&\R_{z,t}=\left[\omega_zK_{z,t}^{\rho_z}+(1-\omega_z)(H_z(E_t)L_{z,t})^{\rho_z}\right]^{1/\rho_z}, \\
+&q_{z,t}=1-\exp\left(-\lambda_z\frac{\R_{z,t}}{\kappa_z}\right), \\
+&\beta_{t+1}=\beta_t+s_{\beta,t}\xi_\beta(1-\beta_t),\qquad
+z_{t+1}=z_t\Gamma_z^{s_{z,t}}, \\
+&E_{t+1}=(1-\delta_E)E_t+\varphi_\beta L_{\beta,t}+\varphi_zL_{z,t}, \\
+&K_{t+1}=(1-\delta_K)K_t+I_t, \\
+&Y_t=C_{C,t}+C_{W,t}+I_t, \\
+&Y_{W,t}=w_t^P L_t^P+w_{\beta,t}L_{\beta,t}+w_{z,t}L_{z,t}, \\
+&Y_{C,t}=R_tK_t+\Pi_{A,t}+\Pi_{L,t}+\Pi_{\beta,t}^{pat}+\Pi_{z,t}^{pat}, \\
+&\Omega_t=\frac{Y_{C,t}/N_C}{Y_{W,t}/N_W}.
+\end{align}
+
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem[Acemoglu and Restrepo(2018)]{AcemogluRestrepo2018AI}
+Acemoglu, Daron, and Pascual Restrepo. 2018.
+\newblock Artificial Intelligence, Automation, and Work.
+\newblock NBER Working Paper No. 24196.
+\newblock \url{https://www.nber.org/papers/w24196}
+
+\bibitem[Acemoglu and Restrepo(2019)]{AcemogluRestrepo2019JEP}
+Acemoglu, Daron, and Pascual Restrepo. 2019.
+\newblock Automation and New Tasks: How Technology Displaces and Reinstates Labor.
+\newblock \emph{Journal of Economic Perspectives}, 33(2): 3--30.
+\newblock \url{https://www.aeaweb.org/articles?id=10.1257/jep.33.2.3}
+
+\bibitem[Jones and Liu(2024)]{JonesLiu2024AER}
+Jones, Benjamin F., and Xiaoqing Liu. 2024.
+\newblock A Framework for Economic Growth with Capital-Embodied Technical Change.
+\newblock \emph{American Economic Review}, 114(5): 1448--1487.
+\newblock \url{https://www.aeaweb.org/articles?id=10.1257/aer.20221180}
+
+\bibitem[Growiec(2022)]{Growiec2022MD}
+Growiec, Jakub. 2022.
+\newblock Automation, Partial and Full.
+\newblock \emph{Macroeconomic Dynamics}, 26(7): 1731--1755.
+\newblock \url{https://doi.org/10.1017/S1365100521000031}
+
+\end{thebibliography}
+
+\end{document}

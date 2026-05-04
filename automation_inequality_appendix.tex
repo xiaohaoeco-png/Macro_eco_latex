@@ -1,0 +1,429 @@
+
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,amsthm,bm,mathtools}
+\usepackage{geometry,setspace,booktabs,array,longtable,enumitem,hyperref,natbib,titlesec,fancyhdr,xcolor}
+\geometry{left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.6cm}
+\setstretch{1.35}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\allowdisplaybreaks
+\ctexset{section={format=\Large\bfseries},subsection={format=\large\bfseries},subsubsection={format=\normalsize\bfseries}}
+\newtheorem{proposition}{命题}
+\newtheorem{lemma}{引理}
+\newtheorem{assumption}{假设}
+\newtheorem{remark}{说明}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\mc}{\mathrm{mc}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Lag}{\mathcal{L}}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{15pt}\lhead{Automation, AI Innovation and Inequality}\rhead{附录}\cfoot{\thepage}
+
+\title{自动化、AI 创新与收入不平等：\\[0.35em]附录：详细数学推导与均衡过程}
+\author{附录版}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{最终品部门成本最小化推导}
+
+最终品生产函数为
+\begin{equation}
+Y_t=\left[\int_0^{\beta_t}y_A(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\dd i+\int_{\beta_t}^1y_L(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\dd i\right]^{\frac{\varepsilon}{\varepsilon-1}}.
+\end{equation}
+定义
+\begin{equation}
+\mathcal{Y}_t\equiv \int_0^{\beta_t}y_A(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\dd i+\int_{\beta_t}^1y_L(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\dd i,
+\end{equation}
+则 $Y_t=\mathcal{Y}_t^{\varepsilon/(\varepsilon-1)}$。给定 $Y_t$，最终品企业解决
+\begin{align}
+\min_{\{y_A,y_L\}}\quad &\int_0^{\beta_t}p_A(i,t)y_A(i,t)\dd i+\int_{\beta_t}^1p_L(i,t)y_L(i,t)\dd i \\
+\text{s.t.}\quad &\mathcal{Y}_t\geq Y_t^{\frac{\varepsilon-1}{\varepsilon}}.
+\end{align}
+拉格朗日函数为
+\begin{align}
+\Lag_t=&\int_0^{\beta_t}p_A(i,t)y_A(i,t)\dd i+\int_{\beta_t}^1p_L(i,t)y_L(i,t)\dd i \\
+&+\lambda_t\left[Y_t^{\frac{\varepsilon-1}{\varepsilon}}-\int_0^{\beta_t}y_A(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\dd i-\int_{\beta_t}^1y_L(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\dd i\right].
+\end{align}
+对 $y_A(i,t)$ 求一阶条件：
+\begin{equation}
+p_A(i,t)=\lambda_t\frac{\varepsilon-1}{\varepsilon}y_A(i,t)^{-1/\varepsilon}.
+\end{equation}
+对 $y_L(i,t)$ 求一阶条件：
+\begin{equation}
+p_L(i,t)=\lambda_t\frac{\varepsilon-1}{\varepsilon}y_L(i,t)^{-1/\varepsilon}.
+\end{equation}
+因此任意中间品满足
+\begin{equation}
+y_j(i,t)=\left(\frac{\lambda_t(\varepsilon-1)/\varepsilon}{p_j(i,t)}\right)^{\varepsilon},\qquad j\in\{A,L\}.
+\end{equation}
+定义最终品价格指数 $P_t$ 为单位成本。标准化得到条件需求：
+\begin{equation}
+\boxed{y_A(i,t)=Y_t\left(\frac{p_A(i,t)}{P_t}\right)^{-\varepsilon},\qquad y_L(i,t)=Y_t\left(\frac{p_L(i,t)}{P_t}\right)^{-\varepsilon}.}
+\end{equation}
+将条件需求代入成本函数，得到单位成本函数：
+\begin{equation}
+\boxed{P_t=\left[\int_0^{\beta_t}p_A(i,t)^{1-\varepsilon}\dd i+\int_{\beta_t}^1p_L(i,t)^{1-\varepsilon}\dd i\right]^{\frac{1}{1-\varepsilon}}.}
+\end{equation}
+由于最小成本为 $P_tY_t$，最终品部门利润为
+\begin{equation}
+\Pi_{F,t}=P_tY_t-P_tY_t=0.
+\end{equation}
+
+\section{中间品厂商定价推导}
+
+\subsection{自动化中间品的无约束垄断定价}
+
+自动化中间品生产函数为
+\begin{equation}
+y_A(i,t)=z_tAI(i,t).
+\end{equation}
+若 AI 设备租金为 $R_{AI,t}$，则单位成本为
+\begin{equation}
+\mc_{A,t}=\frac{R_{AI,t}}{z_t}.
+\end{equation}
+最终品部门对每个自动化中间品的需求为
+\begin{equation}
+y_A(i,t)=Y_t\left(\frac{p_A(i,t)}{P_t}\right)^{-\varepsilon}.
+\end{equation}
+当不考虑劳动替代技术约束时，自动化厂商问题为
+\begin{equation}
+\max_{p_A(i,t)}\left[p_A(i,t)-\mc_{A,t}\right]Y_t\left(\frac{p_A(i,t)}{P_t}\right)^{-\varepsilon}.
+\end{equation}
+一阶条件为
+\begin{equation}
+(1-\varepsilon)p_A(i,t)^{-\varepsilon}+\varepsilon\mc_{A,t}p_A(i,t)^{-\varepsilon-1}=0.
+\end{equation}
+整理得
+\begin{equation}
+\boxed{p_{A,t}^{M}=\frac{\varepsilon}{\varepsilon-1}\mc_{A,t}=\mu\frac{R_{AI,t}}{z_t}.}
+\end{equation}
+无约束垄断利润为
+\begin{equation}
+\boxed{\pi_{A,t}^{M}=\left(1-\frac{1}{\mu}\right)p_{A,t}y_{A,t}=\frac{1}{\varepsilon}p_{A,t}y_{A,t}.}
+\end{equation}
+
+\subsection{极限定价约束}
+
+劳动执行同一任务的边际成本为
+\begin{equation}
+\mc_{L,t}^{P}=\frac{w_t^P}{H_P(e_t,E_t)}.
+\end{equation}
+若 AI 的无约束垄断价格高于劳动替代成本，最终品企业会选择劳动技术。因此自动化价格满足
+\begin{equation}
+\boxed{p_{A,t}=\min\{\mu\mc_{A,t},\mc_{L,t}^{P}\}.}
+\end{equation}
+存在三个区域：
+\begin{enumerate}[label=(\roman*)]
+\item 自动化无成本优势：若 $\mc_{A,t}\geq \mc_{L,t}^{P}$，则自动化不被采用或利润为零；
+\item 极限定价：若 $\mc_{A,t}<\mc_{L,t}^{P}<\mu\mc_{A,t}$，则 $p_{A,t}=\mc_{L,t}^{P}$，利润为
+\begin{equation}
+\pi_{A,t}^{LP}=(\mc_{L,t}^{P}-\mc_{A,t})y_{A,t};
+\end{equation}
+\item 无约束垄断：若 $\mu\mc_{A,t}\leq \mc_{L,t}^{P}$，则 $p_{A,t}=\mu\mc_{A,t}$，利润为
+\begin{equation}
+\pi_{A,t}^{M}=\frac{1}{\varepsilon}p_{A,t}y_{A,t}.
+\end{equation}
+\end{enumerate}
+
+\subsection{劳动中间品定价}
+
+劳动中间品生产函数为
+\begin{equation}
+y_L(i,t)=H_P(e_t,E_t)L(i,t).
+\end{equation}
+单位成本为
+\begin{equation}
+\mc_{L,t}=\frac{w_t^P}{H_P(e_t,E_t)}.
+\end{equation}
+面对 CES 需求，劳动中间品厂商无约束加成定价为
+\begin{equation}
+\boxed{p_{L,t}=\mu\frac{w_t^P}{H_P(e_t,E_t)}.}
+\end{equation}
+利润为
+\begin{equation}
+\boxed{\pi_{L,t}=\frac{1}{\varepsilon}p_{L,t}y_{L,t}.}
+\end{equation}
+总劳动中间品利润为
+\begin{equation}
+\Pi_{L,t}=\int_{\beta_t}^1\pi_L(i,t)\dd i.
+\end{equation}
+由于劳动中间品只使用劳动，本文将 $\Pi_{L,t}$ 记入工人收入。
+
+\section{创新部门最优条件}
+
+\subsection{渐进式创新}
+
+渐进式研发投入指数为
+\begin{equation}
+\Rcal_{\beta,t}=\left[\omega_\beta(z_tK_{\beta,t})^{\rho_\beta}+(1-\omega_\beta)(H_\beta(e_t,E_t)L_{\beta,t})^{\rho_\beta}\right]^{1/\rho_\beta},\qquad 0<\rho_\beta<1.
+\end{equation}
+替代弹性为 $\sigma_\beta=1/(1-\rho_\beta)>1$。成功概率为
+\begin{equation}
+q_{\beta,t}=1-\exp\left(-\lambda_\beta\frac{\Rcal_{\beta,t}}{\kappa_{\beta,t}}\right).
+\end{equation}
+渐进式创新部门选择 $K_{\beta,t},L_{\beta,t}$ 以最大化
+\begin{equation}
+\max_{K_{\beta,t},L_{\beta,t}}q_{\beta,t}V_{\beta,t}-R_tK_{\beta,t}-w_{\beta,t}L_{\beta,t}.
+\end{equation}
+边际成功率为
+\begin{equation}
+\frac{\partial q_{\beta,t}}{\partial\Rcal_{\beta,t}}=\frac{\lambda_\beta}{\kappa_{\beta,t}}\exp\left(-\lambda_\beta\frac{\Rcal_{\beta,t}}{\kappa_{\beta,t}}\right).
+\end{equation}
+研发指数对资本的边际产出为
+\begin{equation}
+\frac{\partial\Rcal_{\beta,t}}{\partial K_{\beta,t}}=\omega_\beta z_t^{\rho_\beta}K_{\beta,t}^{\rho_\beta-1}\Rcal_{\beta,t}^{1-\rho_\beta}.
+\end{equation}
+对劳动的边际产出为
+\begin{equation}
+\frac{\partial\Rcal_{\beta,t}}{\partial L_{\beta,t}}=(1-\omega_\beta)H_\beta(e_t,E_t)^{\rho_\beta}L_{\beta,t}^{\rho_\beta-1}\Rcal_{\beta,t}^{1-\rho_\beta}.
+\end{equation}
+一阶条件为
+\begin{equation}
+\boxed{\frac{\partial q_{\beta,t}}{\partial\Rcal_{\beta,t}}\frac{\partial\Rcal_{\beta,t}}{\partial K_{\beta,t}}V_{\beta,t}=R_t,}
+\end{equation}
+\begin{equation}
+\boxed{\frac{\partial q_{\beta,t}}{\partial\Rcal_{\beta,t}}\frac{\partial\Rcal_{\beta,t}}{\partial L_{\beta,t}}V_{\beta,t}=w_{\beta,t}.}
+\end{equation}
+由两式相除得
+\begin{equation}
+\frac{R_t}{w_{\beta,t}}=rac{\omega_\beta}{1-\omega_\beta}\left(\frac{z_tK_{\beta,t}}{H_\beta(e_t,E_t)L_{\beta,t}}\right)^{\rho_\beta-1}\frac{z_t}{H_\beta(e_t,E_t)}.
+\end{equation}
+这说明，当 $R_t/z_t$ 相对于 $w_{\beta,t}/H_\beta$ 下降时，资本相对于劳动的投入上升，研发劳动被内生挤出。
+
+\subsection{突破式创新}
+
+突破式研发指数为
+\begin{equation}
+\Rcal_{z,t}=\left[\omega_zK_{z,t}^{\rho_z}+(1-\omega_z)(H_z(e_t,E_t)L_{z,t})^{\rho_z}\right]^{1/\rho_z},\qquad \rho_z<0.
+\end{equation}
+成功概率为
+\begin{equation}
+q_{z,t}=1-\exp\left(-\lambda_z\frac{\Rcal_{z,t}}{\kappa_{z,t}}\right).
+\end{equation}
+突破式创新部门问题为
+\begin{equation}
+\max_{K_{z,t},L_{z,t}}q_{z,t}V_{z,t}-R_tK_{z,t}-w_{z,t}L_{z,t}.
+\end{equation}
+一阶条件为
+\begin{equation}
+\boxed{\frac{\partial q_{z,t}}{\partial\Rcal_{z,t}}\frac{\partial\Rcal_{z,t}}{\partial K_{z,t}}V_{z,t}=R_t,}
+\end{equation}
+\begin{equation}
+\boxed{\frac{\partial q_{z,t}}{\partial\Rcal_{z,t}}\frac{\partial\Rcal_{z,t}}{\partial L_{z,t}}V_{z,t}=w_{z,t}.}
+\end{equation}
+其中
+\begin{equation}
+\frac{\partial\Rcal_{z,t}}{\partial K_{z,t}}=\omega_zK_{z,t}^{\rho_z-1}\Rcal_{z,t}^{1-\rho_z},
+\end{equation}
+\begin{equation}
+\frac{\partial\Rcal_{z,t}}{\partial L_{z,t}}=(1-\omega_z)H_z(e_t,E_t)^{\rho_z}L_{z,t}^{\rho_z-1}\Rcal_{z,t}^{1-\rho_z}.
+\end{equation}
+
+\section{创新项目价值}
+
+渐进式创新提高 $\beta_t$，使新增任务区间为 $\xi_\beta(1-\beta_t)$。在本文基准所有权结构中，劳动中间品利润归工人，资本家作为自动化专利所有者的私人价值为
+\begin{equation}
+\boxed{V_{\beta,t}^{priv}=\E_t\sum_{s=t+1}^{\infty}M_{t,s}^C\left[\xi_\beta(1-\beta_t)\pi_{A,s}^{task}\right].}
+\end{equation}
+若考虑社会净价值或若资本家同时拥有被替代劳动中间品利润，则应使用净替代价值：
+\begin{equation}
+\boxed{V_{\beta,t}^{net}=\E_t\sum_{s=t+1}^{\infty}M_{t,s}^C\left[\xi_\beta(1-\beta_t)(\pi_{A,s}^{task}-\pi_{L,s}^{task})\right].}
+\end{equation}
+突破式创新提高 $z_t$，其私人价值为
+\begin{equation}
+\boxed{V_{z,t}=\E_t\sum_{s=t+1}^{\infty}M_{t,s}^C\left[\Pi_A(z_s\Gamma_z)-\Pi_A(z_s)\right].}
+\end{equation}
+
+\section{工人劳动配置与工资无套利}
+
+工人 $j$ 的效用为
+\begin{equation}
+U_j=\E_0\sum_{t=0}^{\infty}\beta_W^t\left[u(C_{j,t})-v(\ell_{P,j,t}+\ell_{\beta,j,t}+\ell_{z,j,t})\right].
+\end{equation}
+预算约束为
+\begin{equation}
+C_{j,t}=w_t^P\ell_{P,j,t}+w_{\beta,t}\ell_{\beta,j,t}+w_{z,t}\ell_{z,j,t}+d_{L,j,t}.
+\end{equation}
+个体经验演化为
+\begin{equation}
+e_{j,t+1}=(1-\delta_e)e_{j,t}+\varphi_\beta\ell_{\beta,j,t}+\varphi_z\ell_{z,j,t}.
+\end{equation}
+令个体经验影子价值为 $\lambda_{e,t}$。生产劳动 FOC 为
+\begin{equation}
+u_C(C_{j,t})w_t^P=v_\ell(\ell_{j,t}).
+\end{equation}
+渐进式研发劳动 FOC 为
+\begin{equation}
+u_C(C_{j,t})w_{\beta,t}+\beta_W\E_t[\lambda_{e,t+1}]\varphi_\beta=v_\ell(\ell_{j,t}).
+\end{equation}
+突破式研发劳动 FOC 为
+\begin{equation}
+u_C(C_{j,t})w_{z,t}+\beta_W\E_t[\lambda_{e,t+1}]\varphi_z=v_\ell(\ell_{j,t}).
+\end{equation}
+因此
+\begin{equation}
+\boxed{w_t^P=w_{\beta,t}+\frac{\beta_W\E_t[\lambda_{e,t+1}]}{u_C(C_{j,t})}\varphi_\beta,}
+\end{equation}
+\begin{equation}
+\boxed{w_t^P=w_{z,t}+\frac{\beta_W\E_t[\lambda_{e,t+1}]}{u_C(C_{j,t})}\varphi_z.}
+\end{equation}
+若 $\lambda_{e,t+1}>0$ 且 $\varphi_z>\varphi_\beta$，则 $w_t^P>w_{\beta,t}>w_{z,t}$。
+
+\section{家庭问题与预算约束}
+
+资本家效用为
+\begin{equation}
+U_C=\E_0\sum_{t=0}^{\infty}\beta_C^t\frac{C_{C,t}^{1-\gamma_C}-1}{1-\gamma_C}.
+\end{equation}
+预算约束为
+\begin{equation}
+C_{C,t}+I_t=R_tK_t+\Pi_{A,t}+\Pi_{\beta,t}^{pat}+\Pi_{z,t}^{pat}.
+\end{equation}
+资本积累为
+\begin{equation}
+K_{t+1}=(1-\delta_K)K_t+I_t.
+\end{equation}
+资本家 Euler 方程为
+\begin{equation}
+\boxed{u_C'(C_{C,t})=\beta_C\E_t\left[u_C'(C_{C,t+1})(R_{t+1}+1-\delta_K)\right].}
+\end{equation}
+工人总收入为
+\begin{equation}
+Y_{W,t}=w_t^PL_t^P+w_{\beta,t}L_{\beta,t}+w_{z,t}L_{z,t}+\Pi_{L,t}.
+\end{equation}
+
+\section{市场出清与竞争均衡}
+
+最终品市场出清：
+\begin{equation}
+\boxed{Y_t=C_{C,t}+C_{W,t}+I_t+\Phi_{\beta,t}+\Phi_{z,t}.}
+\end{equation}
+若创新部门只使用资本与劳动而不消耗最终品，则 $\Phi_{\beta,t}=\Phi_{z,t}=0$。
+
+资本市场出清：
+\begin{equation}
+\boxed{K_t=AI_t^P+K_{\beta,t}+K_{z,t}.}
+\end{equation}
+其中
+\begin{equation}
+AI_t^P=\int_0^{\beta_t}\frac{y_A(i,t)}{z_t}\dd i.
+\end{equation}
+劳动市场出清：
+\begin{equation}
+\boxed{\bar L_t=L_t^P+L_{\beta,t}+L_{z,t}+\ell_{0,t}.}
+\end{equation}
+生产劳动需求为
+\begin{equation}
+L_t^P=\int_{\beta_t}^1\frac{y_L(i,t)}{H_P(e_t,E_t)}\dd i.
+\end{equation}
+中间品市场出清：
+\begin{equation}
+y_A(i,t)=Y_t\left(\frac{p_A(i,t)}{P_t}\right)^{-\varepsilon},\qquad y_L(i,t)=Y_t\left(\frac{p_L(i,t)}{P_t}\right)^{-\varepsilon}.
+\end{equation}
+技术转移：
+\begin{equation}
+\E_t[\beta_{t+1}]=\beta_t+q_{\beta,t}\xi_\beta(1-\beta_t),
+\end{equation}
+\begin{equation}
+\E_t[\ln z_{t+1}]=\ln z_t+q_{z,t}\ln\Gamma_z.
+\end{equation}
+
+\begin{definition}[递归竞争均衡]
+给定初始状态 $(K_0,\beta_0,z_0,e_0,E_0)$，递归竞争均衡是一组价格、政策函数、价值函数和分配，使得：最终品企业成本最小化且零利润；中间品厂商在需求约束下定价并最大化利润；创新部门选择资本和劳动投入最大化预期专利价值；资本家与工人分别满足最优化条件；最终品、资本、劳动和中间品市场全部出清；技术状态按转移方程演化。
+\end{definition}
+
+\section{劳动收入份额与不平等推导}
+
+工人收入为
+\begin{equation}
+Y_{W,t}=w_t^PL_t^P+w_{\beta,t}L_{\beta,t}+w_{z,t}L_{z,t}+\Pi_{L,t}.
+\end{equation}
+资本家收入为
+\begin{equation}
+Y_{C,t}=R_tK_t+\Pi_{A,t}+\Pi_{\beta,t}^{pat}+\Pi_{z,t}^{pat}.
+\end{equation}
+收入比为
+\begin{equation}
+\boxed{\Omega_t=\frac{Y_{C,t}/N_C}{Y_{W,t}/N_W}.}
+\end{equation}
+若 $N_C=N_W=1$，则
+\begin{equation}
+\boxed{\Omega_t=\frac{R_tK_t+\Pi_{A,t}+\Pi_{\beta,t}^{pat}+\Pi_{z,t}^{pat}}{w_t^PL_t^P+w_{\beta,t}L_{\beta,t}+w_{z,t}L_{z,t}+\Pi_{L,t}}.}
+\end{equation}
+不平等扩大条件为
+\begin{equation}
+\boxed{\frac{\dd}{\dd t}\ln Y_{C,t}>\frac{\dd}{\dd t}\ln Y_{W,t}.}
+\end{equation}
+该式表明，自动化扩大不平等的力量来自 $\Pi_A$ 和专利收益增长，而工人侧的抵消力量来自生产工资、研发工资、个体经验和劳动中间品利润。
+
+\section{BGP 条件与粗互补陷阱}
+
+突破式创新投入为
+\begin{equation}
+\Rcal_{z,t}=\left[\omega_zK_{z,t}^{\rho_z}+(1-\omega_z)(H_z(e_t,E_t)L_{z,t})^{\rho_z}\right]^{1/\rho_z},\qquad \rho_z<0.
+\end{equation}
+令有效研发劳动为
+\begin{equation}
+S_{z,t}=H_z(e_t,E_t)L_{z,t}.
+\end{equation}
+粗互补意味着若 $K_{z,t}$ 增长而 $S_{z,t}$ 不增长，则 $\Rcal_{z,t}$ 被 $S_{z,t}$ 约束。设技术难度为
+\begin{equation}
+\kappa_{z,t}=\bar\kappa_z z_t^\psi.
+\end{equation}
+创新概率为
+\begin{equation}
+q_{z,t}=1-\exp\left(-\lambda_z\frac{\Rcal_{z,t}}{\kappa_{z,t}}\right).
+\end{equation}
+为了使 $q_{z,t}$ 在 BGP 上稳定，必须有
+\begin{equation}
+\frac{\Rcal_{z,t}}{\kappa_{z,t}}=\text{constant},\qquad g_{\Rcal_z}=\psi g_z.
+\end{equation}
+由于粗互补要求 $K_{z,t}$ 与 $S_{z,t}$ 同比增长，BGP 条件为
+\begin{equation}
+\boxed{g_{K_z}=g_{S_z}=g_{H_z}+g_{L_z}=\psi g_z.}
+\end{equation}
+若 $L_z$ 长期有界，则
+\begin{equation}
+\boxed{g_{K_z}=g_{H_z}=\psi g_z.}
+\end{equation}
+因此，长期增长需要经验效率或人力资本随 AI 资本同步增长；否则突破式创新会陷入人才瓶颈。
+
+\section{完整均衡方程组}
+
+本文模型的核心均衡方程可以概括如下：
+\begin{align}
+&Y_t=\left[\int_0^{\beta_t}y_A(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\dd i+\int_{\beta_t}^1y_L(i,t)^{\frac{\varepsilon-1}{\varepsilon}}\dd i\right]^{\frac{\varepsilon}{\varepsilon-1}},\\
+&P_t=\left[\int_0^{\beta_t}p_A(i,t)^{1-\varepsilon}\dd i+\int_{\beta_t}^1p_L(i,t)^{1-\varepsilon}\dd i\right]^{\frac{1}{1-\varepsilon}},\\
+&y_A(i,t)=Y_t\left(\frac{p_A(i,t)}{P_t}\right)^{-\varepsilon},\qquad y_L(i,t)=Y_t\left(\frac{p_L(i,t)}{P_t}\right)^{-\varepsilon},\\
+&p_{A,t}=\min\left\{\mu\frac{R_{AI,t}}{z_t},\frac{w_t^P}{H_P(e_t,E_t)}\right\},\\
+&p_{L,t}=\mu\frac{w_t^P}{H_P(e_t,E_t)},\\
+&\Rcal_{\beta,t}=\left[\omega_\beta(z_tK_{\beta,t})^{\rho_\beta}+(1-\omega_\beta)(H_\beta(e_t,E_t)L_{\beta,t})^{\rho_\beta}\right]^{1/\rho_\beta},\\
+&\Rcal_{z,t}=\left[\omega_zK_{z,t}^{\rho_z}+(1-\omega_z)(H_z(e_t,E_t)L_{z,t})^{\rho_z}\right]^{1/\rho_z},\\
+&q_{\beta,t}=1-\exp\left(-\lambda_\beta\frac{\Rcal_{\beta,t}}{\kappa_{\beta,t}}\right),\qquad q_{z,t}=1-\exp\left(-\lambda_z\frac{\Rcal_{z,t}}{\kappa_{z,t}}\right),\\
+&\E_t[\beta_{t+1}]=\beta_t+q_{\beta,t}\xi_\beta(1-\beta_t),\qquad \E_t[\ln z_{t+1}]=\ln z_t+q_{z,t}\ln\Gamma_z,\\
+&e_{j,t+1}=(1-\delta_e)e_{j,t}+\varphi_\beta\ell_{\beta,j,t}+\varphi_z\ell_{z,j,t},\\
+&Y_t=C_{C,t}+C_{W,t}+I_t+\Phi_{\beta,t}+\Phi_{z,t},\\
+&K_t=AI_t^P+K_{\beta,t}+K_{z,t},\qquad \bar L_t=L_t^P+L_{\beta,t}+L_{z,t}+\ell_{0,t},\\
+&Y_{C,t}=R_tK_t+\Pi_{A,t}+\Pi_{\beta,t}^{pat}+\Pi_{z,t}^{pat},\\
+&Y_{W,t}=w_t^PL_t^P+w_{\beta,t}L_{\beta,t}+w_{z,t}L_{z,t}+\Pi_{L,t},\\
+&\Omega_t=\frac{Y_{C,t}/N_C}{Y_{W,t}/N_W}.
+\end{align}
+
+\begin{thebibliography}{99}
+\bibitem[Acemoglu and Restrepo(2018)]{AcemogluRestrepo2018AI}
+Acemoglu, Daron, and Pascual Restrepo. 2018. ``Artificial Intelligence, Automation, and Work.'' NBER Working Paper No. 24196.
+
+\bibitem[Acemoglu and Restrepo(2019)]{AcemogluRestrepo2019JEP}
+Acemoglu, Daron, and Pascual Restrepo. 2019. ``Automation and New Tasks: How Technology Displaces and Reinstates Labor.'' \textit{Journal of Economic Perspectives}, 33(2): 3--30.
+
+\bibitem[Jones and Liu(2024)]{JonesLiu2024AER}
+Jones, Charles I., and Jihee Kim Liu. 2024. ``A Model of Capital-Embodied Technical Change.'' \textit{American Economic Review}.
+
+\bibitem[Growiec(2022)]{Growiec2022MD}
+Growiec, Jakub. 2022. ``A Hardware--Software Model of the Future of Economic Growth.'' Working Paper.
+\end{thebibliography}
+
+\end{document}
